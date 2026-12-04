@@ -1,0 +1,818 @@
+/* رنگ‌ها و اندازه‌های اصلی صفحه */
+:root {
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    color: #193449;
+    background: #f1f6f8;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    --ink: #193449;
+    --muted: #718391;
+    --blue: #16718c;
+    --blue-dark: #10566f;
+    --line: #e3ebef;
+    --card-shadow: 0 16px 40px rgba(35, 70, 88, 0.08);
+}
+
+/* تنظیمات پایه برای جلوگیری از بیرون‌زدگی محتوا */
+* {
+    box-sizing: border-box;
+}
+
+/* پس‌زمینه کلی و فونت صفحه */
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background:
+        radial-gradient(circle at 8% 5%, rgba(184, 222, 232, 0.36), transparent 24rem),
+        linear-gradient(180deg, #f5f9fa 0%, #edf3f6 100%);
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+}
+
+/* محتوای اصلی در وسط صفحه قرار می‌گیرد */
+.page-shell {
+    width: min(1160px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 44px 0 26px;
+}
+
+/* سربرگ و عنوان سایت */
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+/* آیکون کوچک کنار عنوان */
+.brand-icon {
+    display: grid;
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #fff3c7, #f7ce72);
+    box-shadow: 0 10px 24px rgba(209, 163, 64, 0.2);
+    color: #9c6b16;
+    font-size: 32px;
+}
+
+/* نوشته‌های سربرگ */
+.header-text h1,
+.section-heading h2,
+.forecast-heading h2 {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 800;
+}
+
+.header-text h1 {
+    margin-top: 1px;
+    font-size: clamp(25px, 4vw, 34px);
+    line-height: 1.45;
+}
+
+.eyebrow {
+    margin: 0 0 4px;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.header-description {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* برچسب بالای سربرگ در نمایشگرهای بزرگ */
+.header-tag {
+    margin-right: auto;
+    padding: 9px 14px;
+    border: 1px solid #d9e8ed;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.7);
+    color: #52717f;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* کارت جستجوی شهر */
+.search-panel,
+.city-results {
+    padding: 25px 28px;
+    border: 1px solid rgba(220, 232, 237, 0.9);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: var(--card-shadow);
+}
+
+/* عنوان بخش جستجو و انتخاب شهر */
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 21px;
+}
+
+.section-heading h2,
+.forecast-heading h2 {
+    font-size: 19px;
+}
+
+.search-decoration {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 14px;
+    background: #eaf4f7;
+    color: var(--blue);
+    font-size: 28px;
+}
+
+/* فرم و کادر ورود نام شهر */
+.search-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #425b69;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.search-row {
+    display: flex;
+    gap: 10px;
+}
+
+.search-row input {
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid #dce6eb;
+    border-radius: 13px;
+    outline: none;
+    background: #fbfdfe;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.search-row input::placeholder {
+    color: #a0afb8;
+}
+
+.search-row input:focus {
+    border-color: #72b5c7;
+    box-shadow: 0 0 0 4px rgba(45, 142, 169, 0.1);
+}
+
+/* دکمه ارسال فرم */
+.search-row button {
+    display: inline-flex;
+    min-width: 154px;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 0 19px;
+    border: 0;
+    border-radius: 13px;
+    background: var(--blue);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 160ms ease, transform 160ms ease;
+}
+
+.search-row button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: var(--blue-dark);
+}
+
+.search-row button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.input-hint {
+    margin: 8px 0 0;
+    color: #93a1aa;
+    font-size: 11px;
+}
+
+/* شهرهایی که اخیراً جستجو شده‌اند */
+.recent-section {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #edf1f3;
+}
+
+.recent-title {
+    color: #7b8d98;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.recent-cities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.recent-city {
+    padding: 6px 12px;
+    border: 1px solid #e0eaee;
+    border-radius: 20px;
+    background: #f7fafb;
+    color: #4c6877;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    transition: border-color 150ms ease, background 150ms ease;
+}
+
+.recent-city:hover:not(:disabled) {
+    border-color: #a9ced9;
+    background: #edf7f9;
+}
+
+.recent-city:disabled {
+    cursor: wait;
+    opacity: 0.55;
+}
+
+/* پیام‌های خطا، راهنما و وضعیت دریافت اطلاعات */
+.status-message {
+    margin-top: 16px;
+    padding: 13px 16px;
+    border: 1px solid #dce9ed;
+    border-radius: 13px;
+    background: #f5fafb;
+    color: #416574;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.status-message.error {
+    border-color: #f0d9d5;
+    background: #fff7f5;
+    color: #9a5147;
+}
+
+.status-message.loading {
+    border-color: #dce9ed;
+    background: #f5fafb;
+    color: #416574;
+}
+
+.status-message.warning {
+    border-color: #f0e4c9;
+    background: #fffaf0;
+    color: #8b6a2e;
+}
+
+/* فهرست شهرهایی که نام مشابه دارند */
+.city-results {
+    margin-top: 18px;
+}
+
+.compact-heading {
+    margin-bottom: 14px;
+}
+
+.section-description {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.city-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+}
+
+.city-option {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 15px;
+    border: 1px solid #e4ecef;
+    border-radius: 13px;
+    background: #fbfdfe;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: right;
+    font: inherit;
+    transition: border-color 150ms ease, background 150ms ease;
+}
+
+.city-option:hover:not(:disabled) {
+    border-color: #a8ced9;
+    background: #f1f9fb;
+}
+
+.city-option:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
+.city-option-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.city-option-details {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.city-option-arrow {
+    color: var(--blue);
+    font-size: 19px;
+}
+
+/* فاصله بخش وضعیت فعلی از بخش‌های دیگر */
+.weather-section {
+    margin-top: 24px;
+}
+
+/* کارت بزرگ وضعیت هوای فعلی */
+.weather-card {
+    overflow: hidden;
+    padding: 27px 30px 19px;
+    border-radius: 24px;
+    color: #fff;
+    box-shadow: 0 18px 42px rgba(29, 82, 103, 0.17);
+    transition: background 200ms ease;
+}
+
+.weather-card.day {
+    background: linear-gradient(125deg, #167b99 0%, #2b9bb0 52%, #78c3c2 100%);
+}
+
+.weather-card.night {
+    background: linear-gradient(125deg, #1d315b 0%, #344b79 55%, #536f91 100%);
+}
+
+/* نام شهر و وضعیت کلی هوا در کارت اصلی */
+.current-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.weather-kicker {
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.location-info h2 {
+    margin: 5px 0 1px;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.location-info p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+}
+
+.condition-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 9px;
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.current-icon {
+    font-size: 43px;
+    line-height: 1;
+}
+
+/* دمای فعلی و مشخصات تکمیلی */
+.current-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-top: 23px;
+}
+
+.temperature-line {
+    display: flex;
+    align-items: flex-start;
+    direction: ltr;
+}
+
+.current-temperature {
+    font-size: clamp(55px, 8vw, 76px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -3px;
+}
+
+.current-unit {
+    margin: 9px 0 0 7px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.apparent-temperature {
+    margin: 4px 0 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+}
+
+.weather-stats {
+    display: flex;
+    gap: 12px;
+}
+
+.weather-stat {
+    display: flex;
+    min-width: 138px;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.19);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(5px);
+}
+
+.stat-icon {
+    font-size: 23px;
+}
+
+.stat-label,
+.weather-stat strong {
+    display: block;
+}
+
+.stat-label {
+    margin-bottom: 3px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 11px;
+}
+
+.weather-stat strong {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* منبع و زمان دریافت اطلاعات و دکمه تغییر واحد */
+.weather-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 22px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.source-note {
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.source-note.stale {
+    color: #fff0bb;
+    font-weight: 700;
+}
+
+.unit-toggle {
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    transition: background 150ms ease;
+}
+
+.unit-toggle:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+/* عنوان و کارت‌های پیش‌بینی هفت روز */
+.forecast-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 29px 0 14px;
+}
+
+.forecast-period {
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #e5f0f3;
+    color: #507584;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 11px;
+}
+
+.forecast-card {
+    min-width: 0;
+    padding: 17px 10px 15px;
+    border: 1px solid #e4ecef;
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 22px rgba(35, 70, 88, 0.045);
+    text-align: center;
+}
+
+.forecast-day {
+    overflow: hidden;
+    color: #526d7b;
+    font-size: 12px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.forecast-icon {
+    margin: 13px 0 7px;
+    font-size: 29px;
+    line-height: 1.3;
+}
+
+.forecast-description {
+    min-height: 22px;
+    margin: 0 0 10px;
+    color: #8999a2;
+    font-size: 10px;
+}
+
+.forecast-temperatures {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    direction: ltr;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.forecast-high {
+    color: #294e62;
+}
+
+.forecast-low {
+    color: #91a2ac;
+    font-weight: 500;
+}
+
+.forecast-rain {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 12px;
+    padding-top: 9px;
+    border-top: 1px solid #edf1f3;
+    color: #7d98a5;
+    font-size: 10px;
+}
+
+.forecast-rain strong {
+    color: #3987a2;
+    font-size: 11px;
+}
+
+/* پانوشت ساده صفحه */
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 37px;
+    padding-top: 15px;
+    border-top: 1px solid #e1e9ed;
+    color: #93a1a9;
+    font-size: 10px;
+}
+
+/* مخفی کردن بخش‌هایی که هنوز اطلاعاتی برای نمایش ندارند */
+[hidden] {
+    display: none !important;
+}
+
+/* چیدمان تبلت */
+@media (max-width: 900px) {
+    .forecast-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .weather-stat {
+        min-width: 122px;
+        padding: 12px;
+    }
+}
+
+/* چیدمان موبایل؛ کارت‌های پیش‌بینی زیر هم قرار می‌گیرند */
+@media (max-width: 600px) {
+    .page-shell {
+        width: min(100% - 28px, 480px);
+        padding-top: 25px;
+    }
+
+    .page-header {
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .brand-icon {
+        width: 52px;
+        height: 52px;
+        flex-basis: 52px;
+        border-radius: 16px;
+        font-size: 27px;
+    }
+
+    .header-text h1 {
+        font-size: 25px;
+    }
+
+    .header-description {
+        max-width: 250px;
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .header-tag {
+        display: none;
+    }
+
+    .search-panel,
+    .city-results {
+        padding: 20px 17px;
+        border-radius: 18px;
+    }
+
+    .search-row {
+        flex-direction: column;
+    }
+
+    .search-row button {
+        width: 100%;
+    }
+
+    .current-top {
+        align-items: flex-start;
+    }
+
+    .weather-card {
+        padding: 22px 19px 16px;
+        border-radius: 20px;
+    }
+
+    .location-info h2 {
+        font-size: 23px;
+    }
+
+    .condition-info {
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        padding-top: 3px;
+    }
+
+    .current-icon {
+        font-size: 36px;
+    }
+
+    .current-description {
+        font-size: 11px;
+    }
+
+    .current-details {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+        margin-top: 17px;
+    }
+
+    .current-temperature {
+        font-size: 62px;
+    }
+
+    .weather-stats {
+        width: 100%;
+    }
+
+    .weather-stat {
+        min-width: 0;
+        flex: 1;
+        padding: 11px;
+    }
+
+    .weather-footer {
+        align-items: flex-start;
+    }
+
+    .source-note {
+        max-width: 68%;
+    }
+
+    .forecast-heading {
+        margin-top: 25px;
+    }
+
+    .forecast-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .forecast-card {
+        display: grid;
+        grid-template-columns: 1fr 48px 1fr auto;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 14px;
+        text-align: right;
+    }
+
+    .forecast-icon {
+        margin: 0;
+        font-size: 25px;
+    }
+
+    .forecast-description {
+        display: none;
+    }
+
+    .forecast-temperatures {
+        justify-content: flex-start;
+        gap: 6px;
+    }
+
+    .forecast-rain {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        white-space: nowrap;
+    }
+
+    .page-footer {
+        flex-direction: column;
+        gap: 5px;
+        margin-top: 27px;
+    }
+}
+
+/* تنظیمات صفحه‌های خیلی باریک */
+@media (max-width: 370px) {
+    .page-shell {
+        width: calc(100% - 22px);
+    }
+
+    .forecast-card {
+        grid-template-columns: 0.9fr 36px 1fr auto;
+        gap: 6px;
+        padding-inline: 10px;
+    }
+
+    .forecast-temperatures {
+        font-size: 12px;
+    }
+
+    .forecast-rain {
+        font-size: 9px;
+    }
+}
